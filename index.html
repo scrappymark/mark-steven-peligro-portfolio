@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b16">
+  <meta name="description" content="Nature-inspired graphic design portfolio of Mark Steven B. Peligro, group leader of Nature Force. Featuring Chapter 3 activities and the Verde Botanical Studio Chapter 4 consultancy project.">
+  <title>Mark Steven B. Peligro | Nature-Inspired Design Portfolio</title>
+  <style>
+    :root {
+      --ink: #12251c;
+      --deep: #0b1712;
+      --deep-2: #14291f;
+      --forest: #204a36;
+      --leaf: #7eaf54;
+      --lime: #b9f35b;
+      --sage: #dce6d3;
+      --cream: #f4f2e8;
+      --paper: #fffef8;
+      --muted: #69776d;
+      --line: rgba(18,37,28,.14);
+      --shadow: 0 22px 70px rgba(9, 23, 16, .13);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,23,18,.94); color: #f7f7ef;
+      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-lockup { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+    .brand-lockup img { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: #050906; }
+    .brand-lockup span { display: block; line-height: 1.15; }
+    .brand-lockup small { display: block; color: #b9c9bd; font-size: 10px; font-weight: 600; letter-spacing: .18em; margin-top: 4px; }
+    .navlinks { display: flex; gap: 24px; align-items: center; }
+    .navlinks a { color: #dbe5dc; text-decoration: none; font-size: 13px; font-weight: 650; }
+    .navlinks a:hover { color: var(--lime); }
+    .hero { background: var(--deep); color: #f7f7ef; overflow: hidden; position: relative; }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(185,243,91,.17); border-radius:50%; pointer-events:none; }
+    .hero:before { width:680px; height:680px; right:-210px; top:-280px; }
+    .hero:after { width:520px; height:520px; right:-130px; top:-200px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 82px 0 88px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 6vw, 76px); line-height: .98; letter-spacing: -.06em; margin: 18px 0; max-width: 730px; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 610px; color: #c9d4cb; font-size: 17px; }
+    .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 30px; }
+    .pill { border: 1px solid rgba(255,255,255,.2); padding: 8px 12px; border-radius: 999px; color: #e4ebe3; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; justify-content:center; align-items:center; gap:9px; padding: 12px 18px; border-radius: 999px; border:1px solid transparent; text-decoration:none; font-size:13px; font-weight:800; cursor:pointer; transition:.2s ease; }
+    .btn-primary { background: var(--lime); color: #152219; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(185,243,91,.2); }
+    .btn-ghost { border-color: rgba(255,255,255,.24); color:#f6f8f1; }
+    .btn-ghost:hover { border-color:var(--lime); color:var(--lime); }
+    .hero-art { background: radial-gradient(circle at 50% 38%, rgba(62,125,65,.24), transparent 62%), #050a07; border: 1px solid rgba(185,243,91,.26); border-radius: 30px; padding: 26px; box-shadow: 0 25px 80px rgba(0,0,0,.32); }
+    .hero-art img { width:100%; aspect-ratio:1; object-fit:contain; mix-blend-mode:screen; }
+    .hero-caption { color:#8ea296; text-align:center; font-size:10px; letter-spacing:.15em; text-transform:uppercase; margin:8px 0 0; }
+    section { padding: 82px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:26px; margin-bottom:32px; }
+    .kicker { color: #668a50; font-size:11px; text-transform:uppercase; font-weight:850; letter-spacing:.2em; }
+    h2 { font-size: clamp(30px, 4.1vw, 48px); letter-spacing:-.045em; line-height:1.05; margin:8px 0 0; }
+    .section-intro { color:var(--muted); max-width:470px; margin:0; font-size:14px; }
+    .about-grid { display:grid; grid-template-columns: .85fr 1.15fr; gap:28px; }
+    .about-card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
+    .about-card.dark { background:var(--deep-2); color:#f7f7ef; border-color:transparent; }
+    .about-card p { color:var(--muted); margin:10px 0 0; }
+    .about-card.dark p { color:#c6d2c8; }
+    .statline { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; }
+    .stat strong { display:block; font-size:28px; color:var(--forest); line-height:1; }
+    .stat span { color:var(--muted); font-size:11px; }
+    .dark .stat strong { color:var(--lime); }
+    .dark .stat span { color:#c6d2c8; }
+    .role-tag { display:inline-block; color:#193423; background:var(--lime); font-size:10px; font-weight:900; letter-spacing:.12em; padding:7px 10px; border-radius:999px; text-transform:uppercase; }
+    .filterbar { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 26px; }
+    .filter-btn { border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:9px 14px; font:700 12px inherit; cursor:pointer; }
+    .filter-btn.active, .filter-btn:hover { background:var(--deep); color:var(--lime); border-color:var(--deep); }
+    .project-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; }
+    .project { grid-column:span 4; background:var(--paper); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; min-width:0; transition:transform .25s ease, box-shadow .25s ease; }
+    .project:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .project.wide { grid-column:span 6; }
+    .project.hidden { display:none; }
+    .project-media { background:#e8e8dc; position:relative; overflow:hidden; min-height:220px; display:flex; align-items:center; justify-content:center; }
+    .project-media img { width:100%; height:260px; object-fit:contain; transition:transform .45s ease; }
+    .project:hover .project-media img { transform:scale(1.025); }
+    .project-media.cover img { height:280px; object-fit:cover; }
+    .project-media.dark { background:#07100b; }
+    .project-media.paper { background:#eeece1; }
+    .project-body { padding:20px; display:flex; flex-direction:column; flex:1; }
+    .project-type { color:#76935c; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.16em; }
+    .project h3 { margin:7px 0 8px; line-height:1.2; font-size:20px; letter-spacing:-.025em; }
+    .project p { color:var(--muted); font-size:13px; margin:0 0 16px; }
+    .project-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+    .mini-btn { border:1px solid var(--line); text-decoration:none; border-radius:999px; padding:8px 11px; font-weight:800; font-size:11px; }
+    .mini-btn:hover { background:var(--deep); color:var(--lime); border-color:var(--deep); }
+    .gif-frame { background:#e9e6d8; }
+    .gif-frame img { object-fit:contain; height:auto; max-height:330px; }
+    .sequence { margin-top:14px; padding:12px 14px; background:#f1f2e9; border-radius:12px; color:#536255; font-size:11px; }
+    .chapter-banner { background:var(--deep); color:#f7f7ef; border-radius:28px; padding:34px; display:flex; justify-content:space-between; align-items:center; gap:28px; margin-bottom:24px; }
+    .chapter-banner p { color:#c5d1c8; max-width:520px; margin:10px 0 0; font-size:14px; }
+    .chapter-banner .stamp { color:var(--lime); font-size:11px; text-transform:uppercase; letter-spacing:.18em; font-weight:900; white-space:nowrap; }
+    .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .process { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .process .num { width:34px; height:34px; display:grid; place-items:center; background:var(--sage); color:var(--forest); border-radius:50%; font-weight:900; font-size:12px; }
+    .process h3 { margin:14px 0 6px; font-size:16px; }
+    .process p { color:var(--muted); font-size:12px; margin:0; }
+    .palette { display:flex; gap:10px; margin-top:16px; }
+    .swatch { height:52px; flex:1; border-radius:10px; position:relative; border:1px solid rgba(0,0,0,.06); }
+    .swatch small { position:absolute; left:8px; bottom:6px; color:rgba(0,0,0,.65); font-weight:800; font-size:9px; }
+    .note { color:var(--muted); font-size:11px; margin-top:14px; }
+    .contact { background:#dfe8d7; }
+    .contact-card { border-radius:26px; background:var(--deep); color:#f7f7ef; padding:38px; display:flex; justify-content:space-between; gap:28px; align-items:center; }
+    .contact-card p { color:#c1d0c5; max-width:600px; margin:10px 0 0; }
+    footer { background:var(--deep); color:#9fb0a3; padding:24px 0; font-size:11px; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(4,10,7,.9); z-index:50; padding:24px; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(94vw,1300px); max-height:88vh; object-fit:contain; box-shadow:0 20px 80px #0008; }
+    .lightbox button { position:absolute; top:18px; right:24px; border:1px solid #ffffff55; color:white; background:#14291f; border-radius:50%; width:42px; height:42px; font-size:22px; cursor:pointer; }
+    @media (max-width:900px) {
+      .hero-grid { grid-template-columns:1fr; padding:62px 0; }
+      .hero-art { max-width:460px; }
+      .about-grid { grid-template-columns:1fr; }
+      .project { grid-column:span 6; }
+      .project.wide { grid-column:span 6; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 28px, 1160px); }
+      .nav { min-height:64px; }
+      .navlinks { gap:12px; }
+      .navlinks a { font-size:11px; }
+      .navlinks a:nth-child(2) { display:none; }
+      .brand-lockup { font-size:12px; }
+      .brand-lockup img { width:34px; height:34px; }
+      section { padding:60px 0; }
+      .section-head { display:block; }
+      .section-intro { margin-top:12px; }
+      .project, .project.wide { grid-column:span 12; }
+      .chapter-banner, .contact-card { display:block; padding:26px; }
+      .chapter-banner .stamp { display:block; margin-top:18px; }
+      .process-grid { grid-template-columns:1fr; }
+      .hero-copy { font-size:15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand-lockup" href="#home" aria-label="Mark Steven B. Peligro portfolio home">
+        <img src="assets/images/nature-force-logo-ch3-activity2.webp" alt="Nature Force logo">
+        <span>MARK STEVEN B. PELIGRO<small>DESIGN PORTFOLIO</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#chapter3">Chapter 3</a>
+        <a href="#chapter4">Chapter 4</a>
+        <a href="#process">Approach</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Nature-inspired design · Portfolio</div>
+          <h1>Designing with <span>nature</span> in mind.</h1>
+          <p class="hero-copy">I’m <strong>Mark Steven B. Peligro</strong>, group leader of Nature Force. This portfolio brings together our nature-themed group outputs and my design activities, from icon systems and brand identity to environmental graphics, animation, and a complete botanical brand project.</p>
+          <div class="hero-meta">
+            <span class="pill">GROUP LEADER · NATURE FORCE</span>
+            <span class="pill">CHAPTER 3 & CHAPTER 4</span>
+            <span class="pill">ADOBE PHOTOSHOP</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#chapter3">Explore projects ↓</a>
+            <a class="btn btn-ghost" href="assets/animation/a-little-room-to-grow.gif" download>Download animation GIF</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/images/nature-force-logo-ch3-activity2.webp" alt="NATURE FORCE shield logo with neon green leaves">
+          <p class="hero-caption">Nature Force · Group identity</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Profile</div><h2>About this portfolio</h2></div>
+          <p class="section-intro">A curated record of design work created for the nature theme, arranged by the activity sequence and project purpose.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card dark">
+            <span class="role-tag">Group Leader</span>
+            <h3 style="font-size:27px;line-height:1.1;margin:18px 0 0">Mark Steven<br>B. Peligro</h3>
+            <p>Leader of the Nature Force group project for Chapter 3 Activities 1 and 2, with additional individual design work and a Chapter 4 consultancy-style project.</p>
+            <div class="statline">
+              <div class="stat"><strong>4</strong><span>Chapter 3 activities</span></div>
+              <div class="stat"><strong>1</strong><span>Chapter 4 project</span></div>
+              <div class="stat"><strong>13</strong><span>Uploaded PSD sources</span></div>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="kicker">Design focus</div>
+            <h3 style="font-size:23px;margin:8px 0">From nature concept to visual communication</h3>
+            <p>The portfolio explores how a nature-related idea can become a consistent visual system. The Nature Force activities focus on plant-related icons, a mobile interface concept, and a bold group identity. Later activities apply the theme to an awareness graphic and a simple growth animation. Chapter 4 extends the work into a botanical business identity.</p>
+            <div class="palette" aria-label="Portfolio color palette">
+              <div class="swatch" style="background:#101b16"><small style="color:#f5f5ed">Deep green</small></div>
+              <div class="swatch" style="background:#204a36"><small style="color:white">Forest</small></div>
+              <div class="swatch" style="background:#b9f35b"><small>Lime</small></div>
+              <div class="swatch" style="background:#dce6d3"><small>Sage</small></div>
+              <div class="swatch" style="background:#f4f2e8"><small>Cream</small></div>
+            </div>
+            <div class="note">The color swatches summarize the visual direction of the Nature Force and Verde projects; each project retains its own supplied artwork and color treatment.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chapter3" style="background:#ebece2">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Learning and exploration</div><h2>Chapter 3 · Nature design</h2></div>
+          <p class="section-intro">Four activities show the progression from icon design and branding to environmental communication and a frame-by-frame animation.</p>
+        </div>
+        <div class="filterbar" role="group" aria-label="Filter portfolio projects">
+          <button class="filter-btn active" data-filter="all">All projects</button>
+          <button class="filter-btn" data-filter="group">Group activities</button>
+          <button class="filter-btn" data-filter="individual">Individual activities</button>
+          <button class="filter-btn" data-filter="chapter4">Chapter 4</button>
+        </div>
+        <div class="project-grid">
+          <article class="project wide" data-category="group">
+            <div class="project-media paper"><img src="assets/images/nature-force-icons-ch3-activity1.webp" alt="Six green nature-themed icons with labels"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 1 · Group project</div>
+              <h3>Nature Force icon system</h3>
+              <p>A set of six plant and environmental icons: Plant Information, Water Reminder, Sunlight Guide, Plant Care, Environmental Awareness, and Recycling. The illustrations use consistent green line work, rounded shapes, and simple labels.</p>
+              <div class="project-actions">
+                <a class="mini-btn" href="assets/images/nature-force-icons-ch3-activity1.png" download>Download PNG</a>
+                <a class="mini-btn" href="source_psd/12_Icon_Explanations_Activity_1.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-category="group">
+            <div class="project-media paper"><img src="assets/images/nature-force-mobile-ui-ch3-activity1.webp" alt="GreenBuddy mobile plant-care application mockup"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 1 · UI mockup</div>
+              <h3>Nature information mobile UI</h3>
+              <p>A mobile application mockup showing how the nature icon set can be used in a plant-care interface. The screens organize plant information, reminders, and care features.</p>
+              <div class="project-actions">
+                <a class="mini-btn" href="assets/images/nature-force-mobile-ui-ch3-activity1.png" download>Download PNG</a>
+                <a class="mini-btn" href="source_psd/13_Mobile_UI_Mockup_Activity_1.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+          <article class="project wide" data-category="group">
+            <div class="project-media dark"><img src="assets/images/nature-force-logo-ch3-activity2.webp" alt="Nature Force neon green shield and leaf emblem"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 2 · Group project</div>
+              <h3>NATURE FORCE · Logo design</h3>
+              <p>The Nature Force group logo uses a shield composition, a central leaf symbol, bold typography, and vivid green accents against a dark background to create a recognizable group identity.</p>
+              <div class="project-actions">
+                <a class="mini-btn" href="assets/images/nature-force-logo-ch3-activity2.png" download>Download PNG</a>
+                <a class="mini-btn" href="source_psd/10_NATURE_FORCE_Logo_Activity_2.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+          <article class="project wide" data-category="group">
+            <div class="project-media dark"><img src="assets/images/nature-force-brand-identity-ch3-activity2.webp" alt="Nature Force brand identity board"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 2 · Brand identity</div>
+              <h3>Nature Force visual identity board</h3>
+              <p>The brand board presents the logo, supporting graphics, color direction, typography, and sample applications as one coordinated identity. This was a group activity led by Mark Steven B. Peligro.</p>
+              <div class="project-actions">
+                <a class="mini-btn" href="assets/images/nature-force-brand-identity-ch3-activity2.png" download>Download PNG</a>
+                <a class="mini-btn" href="source_psd/11_NATURE_FORCE_Brand_Identity_Activity_2.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+          <article class="project wide" data-category="individual">
+            <div class="project-media cover"><img src="assets/images/save-nature-social-graphic-ch3-activity3.webp" alt="Save Nature Save Our Future environmental awareness poster"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 3 · Individual project</div>
+              <h3>Save Nature. Save Our Future.</h3>
+              <p>An environmental awareness social graphic encouraging people to plant trees, save water, and protect wildlife. A bold headline and bright call-to-action are set against a lush nature photograph.</p>
+              <div class="project-actions">
+                <a class="mini-btn" href="assets/images/save-nature-social-graphic-ch3-activity3.png" download>Download PNG</a>
+                <a class="mini-btn" href="source_psd/09_SAVE_NATURE_Social_Graphic_Activity_3.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+          <article class="project wide" data-category="individual">
+            <div class="project-media gif-frame"><img src="assets/animation/a-little-room-to-grow.gif" alt="Animated seedling growing from soil into a small plant"></div>
+            <div class="project-body">
+              <div class="project-type">Activity 4 · Individual animation</div>
+              <h3>A Little Room to Grow</h3>
+              <p>A simple growth animation made from the 12 sequential frame layers in the uploaded Photoshop document. The seed develops into a small sprout, demonstrating movement, timing, and frame sequence.</p>
+              <div class="sequence"><strong>Sequence:</strong> seed → first shoot → stem growth → leaves unfold → full sprout. <strong>Format:</strong> 1080 × 1080 animated GIF · 12 frames.</div>
+              <div class="project-actions" style="margin-top:16px">
+                <a class="mini-btn" href="assets/animation/a-little-room-to-grow.gif" download>Download GIF</a>
+                <a class="mini-btn" href="assets/animation/a-little-room-to-grow-final-frame.png" download>Final frame PNG</a>
+                <a class="mini-btn" href="source_psd/08_A_Little_Room_to_Grow_Activity_4.psd" download>Source PSD</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="chapter4">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div>
+            <div class="kicker" style="color:var(--lime)">Practical applications · Portfolio development</div>
+            <h2 style="color:#f6f7ed;margin-top:10px">Chapter 4 · Verde Botanical Studio</h2>
+            <p>A nature-inspired plant and gardening brand developed as a simulated design consultancy project. The system uses a calm botanical direction with forest green, warm cream, and sage tones, supported by a consistent logo and typography.</p>
+          </div>
+          <div class="stamp">Make room<br>for growing.</div>
+        </div>
+        <div class="project-grid">
+          <article class="project wide" data-category="chapter4">
+            <div class="project-media paper"><img src="assets/images/verde-brand-board-ch4.webp" alt="Verde Botanical Studio brand presentation board"></div>
+            <div class="project-body">
+              <div class="project-type">Chapter 4 · Main presentation</div>
+              <h3>Verde Botanical Studio identity board</h3>
+              <p>The overview board brings together the brand mark, typography, color direction, business card layouts, promotional materials, and packaging applications.</p>
+              <div class="project-actions"><a class="mini-btn" href="assets/images/verde-brand-board-ch4.png" download>Download PNG</a><a class="mini-btn" href="source_psd/07_Verde_Brand_Presentation_Board_Chapter_4.psd" download>Source PSD</a></div>
+            </div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media paper"><img src="assets/images/verde-logo-ch4.webp" alt="Verde Botanical Studio logo"></div>
+            <div class="project-body"><div class="project-type">Brand asset</div><h3>Primary logo</h3><p>A botanical symbol paired with a clear wordmark and the brand tagline.</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-logo-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/01_Verde_Logo_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media dark"><img src="assets/images/verde-business-card-front-ch4.webp" alt="Verde Botanical Studio business card front"></div>
+            <div class="project-body"><div class="project-type">Brand application</div><h3>Business card · Front</h3><p>A dark green front layout with the logo and brand details.</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-business-card-front-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/02_Business_Card_Front_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media paper"><img src="assets/images/verde-business-card-back-ch4.webp" alt="Verde Botanical Studio business card back"></div>
+            <div class="project-body"><div class="project-type">Brand application</div><h3>Business card · Back</h3><p>A light reverse layout with the tagline and service categories.</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-business-card-back-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/03_Business_Card_Back_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media paper"><img src="assets/images/verde-promotional-poster-ch4.webp" alt="Verde Botanical Studio Make Room for Green promotional poster"></div>
+            <div class="project-body"><div class="project-type">Promotion</div><h3>Promotional poster</h3><p>A poster design introducing the brand message, “Make room for green.”</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-promotional-poster-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/04_Promotional_Poster_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media paper"><img src="assets/images/verde-packaging-label-ch4.webp" alt="Verde Monstera plant packaging label"></div>
+            <div class="project-body"><div class="project-type">Packaging</div><h3>Plant packaging label</h3><p>A product label application for a Monstera plant, with care and brand information.</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-packaging-label-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/05_Plant_Packaging_Label_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+          <article class="project" data-category="chapter4">
+            <div class="project-media dark"><img src="assets/images/verde-social-post-ch4.webp" alt="Verde Botanical Studio Make Space for Green social media post"></div>
+            <div class="project-body"><div class="project-type">Social media</div><h3>Social media post</h3><p>A vertical promotional graphic using the brand identity to encourage a greener living space.</p><div class="project-actions"><a class="mini-btn" href="assets/images/verde-social-post-ch4.png" download>PNG</a><a class="mini-btn" href="source_psd/06_Social_Media_Post_Chapter_4.psd" download>PSD</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" style="background:#ebece2">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Design approach</div><h2>Concept, consistency, application</h2></div>
+          <p class="section-intro">The projects use different visual styles to suit their purpose while maintaining clarity, readable hierarchy, and a strong connection to the nature theme.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process"><div class="num">01</div><h3>Understand the brief</h3><p>Identify the theme, communication goal, audience, and required format before developing the visual direction.</p></div>
+          <div class="process"><div class="num">02</div><h3>Build the visual system</h3><p>Choose suitable typography, color, shapes, imagery, and supporting graphics to create a recognizable design language.</p></div>
+          <div class="process"><div class="num">03</div><h3>Apply and refine</h3><p>Adapt the design to icons, interfaces, social posts, print materials, packaging, and animation. Review readability and consistency.</p></div>
+        </div>
+        <p class="note">Source files: the downloadable PSDs are the original Photoshop documents provided for this portfolio. The PNG files are flattened exports. The Activity 4 GIF is assembled from the 12 clearly labeled frame layers in the uploaded PSD.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <div class="kicker" style="color:var(--lime)">Thank you for viewing</div>
+            <h2 style="color:#f7f7ef">Let ideas grow.</h2>
+            <p>Thank you for reviewing my nature-inspired design portfolio. This collection documents the Nature Force group activities, individual Chapter 3 work, and the Verde Botanical Studio Chapter 4 project.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="assets/animation/a-little-room-to-grow.gif" download>Get the animation GIF</a>
+            <a class="btn btn-ghost" href="source_psd/All_Source_PSDs.zip" download>Download source PSDs ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Mark Steven B. Peligro · Nature-Inspired Design Portfolio</span>
+      <span>Group Leader · Nature Force</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded project image">
+    <button type="button" id="closeLightbox" aria-label="Close image">×</button>
+    <img id="lightboxImage" src="" alt="Expanded portfolio artwork">
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach(item => item.classList.toggle('active', item === button));
+      projects.forEach(project => {
+        const category = project.dataset.category;
+        project.classList.toggle('hidden', filter !== 'all' && category !== filter);
+      });
+    }));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    document.querySelectorAll('.project-media img, .hero-art img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove('open'); lightboxImage.src = ''; }
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
